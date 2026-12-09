@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Name Cannot Represent You — Interactive Digital Edition</title>
+  <!-- 引入 Figma 原稿字体 Jacquard 12、Jacques Francois 以及现代编辑排版与代码等宽字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jacquard+12&family=Jacques+Francois&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+</head>
+<body>
+  <!-- 印刷纸张与胶片微噪点质感层 -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- 桌面端磁性探照自定义光标 -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- 顶部全局微状态栏 -->
+  <header class="global-topbar">
+    <div class="topbar-brand" data-goto="0">
+      <span class="brand-dot"></span>
+      <span class="brand-pixel">BEYOND A NAME</span>
+      <span class="brand-divider">//</span>
+      <span class="brand-sub">ISSUE 05 · DIGITAL ARCHIVE</span>
+    </div>
+    <div class="topbar-center" id="chapterIndicator">
+      01 — HIDDEN FACES
+    </div>
+    <div class="topbar-right">
+      <span class="page-counter"><strong id="currentPageNum">01</strong> / 06</span>
+    </div>
+    <!-- 顶部全屏阅读进度细线 -->
+    <div class="scroll-progress-bar">
+      <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+  </header>
+
+  <!-- 右侧六屏全屏滚动导航指示器 -->
+  <nav class="side-rail-nav" aria-label="Chapter Navigation">
+    <button class="rail-item active" data-index="0" aria-label="Page 01: Hidden Faces">
+      <span class="rail-label">01 · HIDDEN FACES</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" data-index="1" aria-label="Page 02: Base64 Deconstruction">
+      <span class="rail-label">02 · IMAGE → BASE64</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" data-index="2" aria-label="Page 03: Shared Name Interviews">
+      <span class="rail-label">03 · INTERVIEWS</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" data-index="3" aria-label="Page 04: The Flat Surface">
+      <span class="rail-label">04 · FLAT SURFACE</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" data-index="4" aria-label="Page 05: How You Define Me">
+      <span class="rail-label">05 · 21 FACETS</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" data-index="5" aria-label="Page 06: Binary Identity">
+      <span class="rail-label">06 · BINARY ENCODING</span>
+      <span class="rail-tick"></span>
+    </button>
+  </nav>
+
+  <!-- 全屏滚动主视口舞台 -->
+  <main class="viewport-stage" id="viewportStage">
+    <div class="fullpage-track" id="fullpageTrack">
+
+      <!-- ================================================================
+           第 1 屏：Landing Page — 全屏沉浸隐藏像素面孔画布 + 空间悬浮毛玻璃浮层
+      ================================================================= -->
+      <section class="screen screen-1 is-active" id="screen-1" data-chapter="01 — HIDDEN FACES">
+        <!-- 底层：100% 铺满全屏的横版书封隐藏像素肖像动态画布 -->
+        <div class="s1-fullscreen-canvas-wrap" id="faceCanvasWrap" data-cursor="IDENTIFY">
+          <canvas id="hiddenFaceCanvas"></canvas>
+        </div>
+
+        <!-- 顶层空间悬浮元素组：轻盈漂浮于全屏画作之上 -->
+        <div class="s1-floating-hud">
+          <!-- 左上悬浮微状态胶囊 -->
+          <div class="s1-float-pill s1-float-tl reveal-item">
+            <span class="pill-dot"></span>
+            <span>FIG. 01 // HIDDEN_PORTRAIT</span>
+            <span class="pill-sep">·</span>
+            <span class="pill-live" id="featureReadout">SCANNING FEATURES...</span>
+          </div>
+
+          <!-- 右上悬浮面孔序号徽章 -->
+          <div class="s1-float-pill s1-float-tr reveal-item">
+            <span id="faceIndexBadge">FACE 01 / 05</span>
+          </div>
+
+          <!-- 左下悬浮毛玻璃主题铭牌卡片（带微幅空间悬浮视差） -->
+          <div class="s1-float-card reveal-item delay-1" id="s1FloatCard">
+            <div class="s1-card-top">
+              <span class="s1-micro-kicker">name (n.)</span>
+              <span class="s1-card-hint">CLICK CANVAS TO MORPH</span>
+            </div>
+
+            <h1 class="s1-title">
+              <span class="pixel-drop">A</span> name cannot <em>represent</em> you.
+            </h1>
+
+            <div class="s1-card-bottom">
+              <div class="s1-face-tabs" id="faceTabs" role="tablist" aria-label="Morphing Portraits">
+                <button class="face-tab active" data-face="0" title="01 Profile">01</button>
+                <button class="face-tab" data-face="1" title="02 Gaze">02</button>
+                <button class="face-tab" data-face="2" title="03 Turn">03</button>
+                <button class="face-tab" data-face="3" title="04 Plural">04</button>
+                <button class="face-tab" data-face="4" title="05 Reverie">05</button>
+                <button class="face-tab morph-trigger" id="btnNextFace" data-cursor="MORPH" title="Morph Next Face">↻</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右下悬浮向下探索胶囊按钮 -->
+          <button class="s1-float-scroll reveal-item delay-2" data-goto="1">
+            <span>SCROLL</span>
+            <span class="scroll-cue-line"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           第 2 屏：Second Page — 从具象面孔到真实 Base64 代码的粒子扫描解构
+           （致敬 CodePen 粒子特效并升华为真实图像 Base64 字符串动态转化）
+      ================================================================= -->
+      <section class="screen screen-2" id="screen-2" data-chapter="02 — IMAGE TO BASE64">
+        <div class="s2-layout">
+          <!-- 顶部概念抬头 -->
+          <div class="s2-header reveal-item">
+            <div class="section-eyebrow">
+              <span class="eyebrow-num">02</span>
+              <span class="eyebrow-sep">//</span>
+              <span>DIGITAL REDUCTION · PORTRAIT TO BASE64 STREAM</span>
+            </div>
+            <h2 class="s2-headline">
+              Before a machine sees a face, it flattens light into <span class="lime-text">a line of Base64 code</span>.
+            </h2>
+          </div>
+
+          <!-- 核心粒子→Base64动态过渡舞台 -->
+          <div class="s2-stage-wrap reveal-item delay-1">
+            <div class="s2-canvas-box" id="b64CanvasWrap" data-cursor="DISPERSE">
+              <canvas id="base64Canvas"></canvas>
+              <!-- 浮层原稿经典代码锚点（随转化进度高亮浮现） -->
+              <div class="s2-figma-codeline" id="s2FigmaCodeLine">
+                INITIAL_NOT_FOUND//AA00340-12F5A507//4000-FGHIJSTUVWXYZcde//E03FCFF-5000//RIS_A968024A-2A3E94F0//ISSUE5_FOUND
+              </div>
+            </div>
+
+            <!-- 右侧实时真实 Base64 编码监视器与交互面板 -->
+            <aside class="s2-inspector">
+              <div class="inspector-head">
+                <span class="inspector-title">LIVE BASE64 ENCODER</span>
+                <span class="inspector-bytes" id="b64ByteSize">18,420 BYTES</span>
+              </div>
+
+              <!-- 切换不同肖像源 -->
+              <div class="portrait-Origin-selector" id="portraitSelector">
+                <button class="p-chip active" data-sample="0">SUBJECT 01</button>
+                <button class="p-chip" data-sample="1">SUBJECT 02</button>
+                <button class="p-chip" data-sample="2">SUBJECT 03</button>
+                <button class="p-chip" data-sample="3">SUBJECT 04</button>
+              </div>
+
+              <!-- 图像 ⇄ Base64 转化进度滑杆 -->
+              <div class="slider-block">
+                <div class="slider-labels">
+                  <span>PORTRAIT</span>
+                  <span id="b64PercentLabel">AUTO WAVE</span>
+                  <span>BASE64 LINE</span>
+                </div>
+                <input type="range" id="b64MorphSlider" min="0" max="100" value="0" aria-label="Transition from image to Base64 code" />
+                <div class="mode-btns">
+                  <button class="mode-btn active" data-b64mode="auto">AUTO PULSE</button>
+                  <button class="mode-btn" data-b64mode="image">IMAGE (0%)</button>
+                  <button class="mode-btn" data-b64mode="split">SCAN (52%)</button>
+                  <button class="mode-btn" data-b64mode="code">CODE (100%)</button>
+                </div>
+              </div>
+
+              <!-- 真实提取自当前图像的 Base64 字符串流 -->
+              <div class="b64-raw-box">
+                <div class="b64-raw-label">GENERATED DATA URI (canvas.toDataURL)</div>
+                <div class="b64-raw-stream" id="b64RawStream">data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           第 3 屏：Interview Page — Figma 1:1 构图完全还原 + 像素首字母星座 + 悬浮故事详情
+      ================================================================= -->
+      <section class="screen screen-3" id="screen-3" data-chapter="03 — SHARED NAME INTERVIEWS">
+        <!-- 背景像素首字母与名字星座层（按导师意见从原首页迁移融合至此） -->
+        <div class="pixel-letter-constellation" id="s3LetterLayer" aria-hidden="true"></div>
+
+        <div class="s3-figma-container">
+          <!-- 严格还原 Figma 317:166 顶部三栏 Jacquard 12 标题栏 -->
+          <div class="s3-top-bar reveal-item">
+            <div class="s3-title-left">BEYOND THE WORDS</div>
+            <div class="s3-title-mid">PEOPLE / STORIES / PERSPECTIVES</div>
+            <div class="s3-title-right">An exploration of personal stories through meaningful conversations.</div>
+          </div>
+
+          <!-- 严格还原 Figma 317:166 白色建筑线框与 5 位受访者错落画廊 -->
+          <div class="s3-gallery-grid reveal-item delay-1" id="s3GalleryGrid">
+            <!-- 建筑感纵向网格分割线 -->
+            <div class="grid-vline vline-1" aria-hidden="true"></div>
+            <div class="grid-vline vline-2" aria-hidden="true"></div>
+            <div class="grid-vline vline-3" aria-hidden="true"></div>
+            <div class="grid-hline-right" aria-hidden="true"></div>
+
+            <!-- 5位受访者照片卡片由 JS 根据 APP_DATA.interviews 精准渲染 -->
+            <div class="s3-cards-layer" id="s3CardsLayer"></div>
+
+            <!-- 底部微提示 -->
+            <div class="s3-hint-bar">
+              <span class="pulse-dot"></span>
+              <span>HOVER OR TAP PORTRAITS TO READ UNEDITED STORIES</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 悬浮/点击时丝滑展开的艺术杂志级访谈详情抽屉面板（自动左右避让人物图像） -->
+        <aside class="interview-dossier" id="interviewDossier" aria-live="polite" data-scrollable="true">
+          <div class="dossier-inner" data-scrollable="true">
+            <div class="dossier-top">
+              <div class="dossier-badge-group">
+                <span class="dossier-initial" id="dossierInitial">M</span>
+                <div>
+                  <div class="dossier-index" id="dossierIndex">INTERVIEW 01 / 05</div>
+                  <h3 class="dossier-name" id="dossierName">MINJUN KIM</h3>
+                </div>
+              </div>
+              <button class="dossier-close" id="dossierCloseBtn" aria-label="Close Story">✕</button>
+            </div>
+            <div class="dossier-meta-bar">
+              <span id="dossierOrigin">SEOUL // COMMON GIVEN NAME</span>
+              <span class="meta-dot">·</span>
+              <span id="dossierMeaning">“Smart &amp; Handsome”</span>
+            </div>
+            <blockquote class="dossier-quote" id="dossierQuote"></blockquote>
+            <div class="dossier-body" id="dossierBody" data-scrollable="true"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================================================================
+           第 4 屏：Another Code Page — 算法聚光幕墙 × 盲人摸象六维星轨 × 三维表象剥离解构舱
+           （清晰定义该页在整体叙事中的概念高潮角色：一维扁平表象 vs 多维立体灵魂）
+      ================================================================= -->
+      <section class="screen screen-4" id="screen-4" data-chapter="04 — THE FLAT SURFACE">
+        <!-- 全屏底层动态代码洪流与鼠标X光探照画布 -->
+        <canvas class="s4-matrix-canvas" id="s4MatrixCanvas" aria-hidden="true"></canvas>
+        <!-- 切入第4屏时的初始全屏激光扫描线 -->
+        <div class="s4-laser-sweep" aria-hidden="true"></div>
+
+        <div class="s4-stage-wrap">
+          <!-- 顶部先锋宣言与实时滚动的扁平索引计数器 -->
+          <div class="s4-hero-bar reveal-item">
+            <div class="s4-hero-left">
+              <div class="section-eyebrow">
+                <span class="eyebrow-num">04</span>
+                <span class="eyebrow-sep">//</span>
+                <span>THE PARABLE OF FLAT SURFACES · THE BLIND ENGINE</span>
+              </div>
+              <h2 class="s4-title">
+                “We See The <span class="red-text">Assumption</span>, Not The <span class="lime-text">Person</span>.”
+              </h2>
+            </div>
+
+            <div class="s4-metrics-box">
+              <div class="s4-metric">
+                <span class="metric-label">INDEXED FLAT ENTRIES</span>
+                <span class="metric-val" id="s4FlatCounter">1,585,010</span>
+              </div>
+              <div class="s4-metric-divider"></div>
+              <div class="s4-metric">
+                <span class="metric-label">WHOLE PERSONS FOUND</span>
+                <span class="metric-val zero-alert">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 双核联动交互主舞台：左侧盲人摸象六维星轨与1D->3D几何体 + 右侧三维表象剥离解构舱 -->
+          <div class="s4-prism-core reveal-item delay-1">
+            <!-- 左侧：盲人摸象六维触点星轨仪（中央几何体从 1D 扁平直线膨胀为 3D 旋转多面体） -->
+            <div class="s4-orbital-pod">
+              <div class="orbital-wheel" id="s4OrbitalWheel">
+                <!-- 旋转刻度外环 SVG -->
+                <svg class="orbital-rings-svg" viewBox="0 0 320 320" aria-hidden="true">
+                  <circle cx="160" cy="160" r="142" class="ring-dashed" />
+                  <circle cx="160" cy="160" r="108" class="ring-thin" />
+                  <line x1="160" y1="160" x2="160" y2="28" class="orbital-beam" id="s4OrbitalBeam" />
+                </svg>
+
+                <!-- 中央 1D 扁平线 ⇄ 3D 旋转二十面体实时渲染画布 -->
+                <div class="polyhedron-hub" id="s4PolyHub" title="1D Flat Surface vs 3D Whole Person">
+                  <canvas id="s4PolyCanvas"></canvas>
+                  <span class="poly-caption" id="s4DimensionTag">1D FLAT LINE</span>
+                </div>
+
+                <!-- 6枚盲人摸象局部触点由 JS 动态环绕生成 -->
+                <div class="orbital-nodes" id="s4OrbitalNodes"></div>
+              </div>
+
+              <p class="orbital-footnote">
+                Touch one fragment—trunk, ear, or name—and the algorithm mistakes a <strong>1D line</strong> for a <strong>3D soul</strong>.
+              </p>
+            </div>
+
+            <!-- 右侧：3D 跟随倾斜视差与双层空间撕裂解构舱 -->
+            <div class="s4-holo-wrap">
+              <div class="s4-holo-Controls">
+                <div class="s4-node-tabs" id="s4NodeTabs" role="tablist" aria-label="Indexed Subjects">
+                  <!-- 01-06 快捷切片标签由 JS 生成 -->
+                </div>
+                <button class="s4-peel-toggle" id="btnS4Peel" data-cursor="SHATTER">PEEL SURFACE ↗</button>
+              </div>
+
+              <div class="s4-holo-chamber" id="s4HoloChamber" data-cursor="X-RAY">
+                <!-- 底层：剥开一维代码后绽放的多维真实人性核心 -->
+                <div class="holo-soul-layer">
+                  <div class="soul-glow-orb" aria-hidden="true"></div>
+                  <div class="soul-top-meta">
+                    <span class="soul-badge">MULTIDIMENSIONAL REALITY UNLOCKED</span>
+                    <span class="soul-part" id="s4ElephantPart">TOUCHED PART 01 // THE TRUNK → “IT IS A SNAKE”</span>
+                  </div>
+
+                  <blockquote class="soul-truth-quote" id="s4HumanTruth">
+                    Every Wednesday afternoon he reads newspapers to a blind old man at a nursing home, and keeps dried osmanthus flowers in his glovebox.
+                  </blockquote>
+
+                  <div class="soul-spectrum-bars" aria-hidden="true">
+                    <span>MEMORY</span>
+                    <span>CONTRADICTION</span>
+                    <span>SILENCE</span>
+                    <span>WARMTH</span>
+                    <span>UNINDEXED LIFE</span>
+                  </div>
+                </div>
+
+                <!-- 表层：冷酷的一维机器检索盖板（悬浮或激活时在 3D 空间中向上仰起裂开退隐） -->
+                <div class="holo-surface-lid" id="s4SurfaceLid">
+                  <div class="lid-scanline" aria-hidden="true"></div>
+                  <div class="lid-header">
+                    <span class="lid-query" id="s4LiveQuery">fetch('/search?q=ZHANG_WEI')</span>
+                    <span class="lid-record-tag" id="s4RecordTag">[RECORD_0x01FF3A]</span>
+                  </div>
+
+                  <div class="lid-scramble-code" id="s4ScrambleCode">
+                    INITIAL_NOT_FOUND // AA007340-12F5A507 // QUERY: 'ZHANG_WEI' // 298,410_HITS
+                  </div>
+
+                  <div class="lid-flat-section">
+                    <div class="lid-flat-caption">WHAT THE SYSTEM &amp; STRANGERS ASSUME (3 FLAT PARTS):</div>
+                    <div class="lid-flat-chips" id="s4FlatChips">
+                      <!-- 三个干瘪标签芯片由 JS 拆分渲染 -->
+                    </div>
+                  </div>
+
+                  <div class="lid-footer">
+                    <span class="lid-verdict" id="s4VerdictText">SYSTEM VERDICT: 100% DEFINED BY SURFACE</span>
+                    <span class="lid-peel-hint">HOVER OR CLICK TO SHATTER ASSUMPTION ↗</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           第 5 屏：Gamification Page — Figma 1:1 双层色框还原 + 21张黑白双面 3D 翻转卡片
+           （严格参考“第5个页面的动效效果.mp4”实现一面白一面黑丝滑翻转）
+      ================================================================= -->
+      <section class="screen screen-5" id="screen-5" data-chapter="05 — HOW YOU DEFINE ME">
+        <!-- 还原 Figma 330:31 背景散落像素首字母与名字星座 -->
+        <div class="pixel-letter-constellation s5-letters" id="s5LetterLayer" aria-hidden="true"></div>
+
+        <div class="s5-center-stage reveal-item">
+          <!-- 还原 Figma 330:76 朱砂砖红错位背板 + 330:74 芥末酸黄绿主面板 -->
+          <div class="s5-layered-board" id="s5Board">
+            <div class="s5-red-shadow" aria-hidden="true"></div>
+
+            <div class="s5-lime-frame">
+              <!-- 芥末黄绿顶栏：融合视频建议标题与布局/波浪翻转控制 -->
+              <div class="s5-board-header">
+                <div class="s5-header-titles">
+                  <span class="s5-pill-white">WHITE FRONT: HOW YOU DEFINE ME</span>
+                  <span class="s5-arrow">⇄</span>
+                  <span class="s5-pill-black">BLACK BACK: HOW I DEFINE MYSELF</span>
+                </div>
+
+                <div class="s5-header-actions">
+                  <span class="s5-counter" id="s5FlippedCount">EXPLORED: 00 / 21</span>
+                  <span class="s5-panorama-tag">21 PANORAMA</span>
+                  <button class="s5-action-btn" id="btnWaveFlip" data-cursor="WAVE">WAVE FLIP</button>
+                  <button class="s5-action-btn ghost" id="btnResetFlip">RESET</button>
+                </div>
+              </div>
+
+              <!-- 还原 Figma 330:78 黑色内框与 21 PANORAMA 全景双面翻转卡片矩阵 -->
+              <div class="s5-black-well grid-7x3" id="s5CardWell" data-scrollable="true">
+                <!-- 21 张卡片由 JS 渲染（第1张带还原 Figma 330:96 的 "flip me" 像素角标） -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           第 6 屏：Final Page — 姓名实时二进制编码器与多元身份终章
+           （还原 Figma 330:26 搜索框结构，结合 YouTube 参考实现真实字符→十进制→二进制可视化）
+      ================================================================= -->
+      <section class="screen screen-6" id="screen-6" data-chapter="06 — BINARY IDENTITY">
+        <div class="s6-layout">
+          <!-- 顶部还原并动态化 Figma 330:102 系统协议输出流 -->
+          <div class="s6-protocol-header reveal-item" id="s6ProtocolHeader">
+            SEARCH_ALEXANDER // UTF8_BYTES: 09 // TOTAL_BITS: 72 // FACE_NOT_FOUND // SOUL_OVERFLOW
+          </div>
+
+          <!-- 中央动态 Decimal → Binary 字节矩阵解码舞台 -->
+          <div class="s6-binary-stage reveal-item delay-1" id="s6BinaryStage" data-scrollable="true">
+            <!-- 每个输入字符的 ASCII/UTF-8 → 十进制 → 8位二进制像素灯阵卡片由 JS 实时生成 -->
+          </div>
+
+          <!-- 纯二进制连续脉冲丝带 -->
+          <div class="s6-bit-ribbon" id="s6BitRibbon" aria-live="polite"></div>
+
+          <!-- 还原 Figma 330:99 & 330:100 黑底粗白框姓名输入终端 -->
+          <div class="s6-search-zone reveal-item delay-2">
+            <div class="s6-sample-chips" id="s6SampleChips">
+              <span class="chips-caption">TRY A NAME:</span>
+              <!-- 快捷名字芯片由 JS 渲染 -->
+            </div>
+
+            <label class="s6-input-box" for="nameBinaryInput" data-cursor="TYPE">
+              <span class="input-prompt">QUERY://</span>
+              <input
+                type="text"
+                id="nameBinaryInput"
+                value="alexander"
+                maxlength="24"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="type any name..."
+              />
+              <span class="input-bit-badge" id="s6BitCountBadge">72 BITS</span>
+            </label>
+
+            <div class="s6-closing-epilogue">
+              <p id="s6EpilogueText">
+                To a computer, <strong>“alexander”</strong> is 72 bits of 0s and 1s. A name is only an entry point—never the boundary of who you are.
+              </p>
+              <div class="s6-footer-btns">
+                <button class="epilogue-btn" id="btnCopyBinary">COPY MY BINARY SIGNATURE</button>
+                <button class="epilogue-btn outline" data-goto="0">↑ RETURN TO OPENING</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 脚本按序加载：肖像Base64源 -> 核心文案数据 -> 全站交互与动画引擎 -->
+  <script src="js/portraits-base64.js?v=4"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
